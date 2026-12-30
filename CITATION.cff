@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "megaproject-risk-mc: Monte Carlo cost and schedule risk assessment for mega real estate projects"
+abstract: "A small Python package and command-line tool that propagates uncertainty in cost line items, activity durations and discrete risk events through a project model by Monte Carlo simulation, reporting cost and duration percentiles, exceedance probabilities, contingency, sensitivity rankings and schedule criticality indices."
+authors:
+  - name: "MKA Shahinoor Rahman Jahid"
+version: 0.1.0
+date-released: 2026-12-29
+license: MIT
+keywords:
+  - Monte Carlo simulation
+  - quantitative risk assessment
+  - cost contingency
+  - schedule risk
+  - real estate development
+  - megaprojects

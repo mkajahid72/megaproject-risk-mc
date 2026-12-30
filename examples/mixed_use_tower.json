@@ -1,0 +1,67 @@
+{
+  "name": "Illustrative mixed-use tower (synthetic example)",
+  "note": "SYNTHETIC, ILLUSTRATIVE DATA ONLY - all figures are invented to demonstrate the input format and do not describe any real project.",
+  "currency": "USD million",
+  "time_unit": "days",
+  "budget": 385,
+  "deadline": 1250,
+  "cost_items": [
+    {"id": "land", "name": "Land and site preparation", "distribution": {"type": "fixed", "value": 42}},
+    {"id": "substructure", "name": "Substructure and foundations", "distribution": {"type": "triangular", "min": 22, "mode": 28, "max": 40}},
+    {"id": "superstructure", "name": "Superstructure", "distribution": {"type": "pert", "min": 85, "mode": 95, "max": 125}},
+    {"id": "facade", "name": "Facade and envelope", "distribution": {"type": "pert", "min": 33, "mode": 38, "max": 52}},
+    {"id": "mep", "name": "MEP services", "distribution": {"type": "pert", "min": 48, "mode": 55, "max": 75}},
+    {"id": "fitout", "name": "Interior fit-out", "distribution": {"type": "triangular", "min": 38, "mode": 45, "max": 62}},
+    {"id": "fees", "name": "Professional fees", "distribution": {"type": "triangular", "min": 19, "mode": 22, "max": 28}},
+    {"id": "finance", "name": "Financing costs", "distribution": {"type": "lognormal", "mean": 30, "sd": 6}},
+    {"id": "permits", "name": "Permits and statutory charges", "distribution": {"type": "fixed", "value": 6}}
+  ],
+  "correlations": [
+    {"items": ["superstructure", "facade"], "rho": 0.5},
+    {"items": ["superstructure", "mep"], "rho": 0.4},
+    {"items": ["facade", "mep"], "rho": 0.3},
+    {"items": ["substructure", "superstructure"], "rho": 0.3}
+  ],
+  "activities": [
+    {"id": "design", "name": "Design development", "duration": {"type": "triangular", "min": 150, "mode": 180, "max": 260}},
+    {"id": "approvals", "name": "Permits and approvals", "duration": {"type": "pert", "min": 60, "mode": 90, "max": 200}, "predecessors": ["design"]},
+    {"id": "foundation", "name": "Excavation and foundations", "duration": {"type": "triangular", "min": 130, "mode": 150, "max": 220}, "predecessors": ["approvals"]},
+    {"id": "structure_low", "name": "Superstructure - podium and lower floors", "duration": {"type": "pert", "min": 180, "mode": 200, "max": 270}, "predecessors": ["foundation"]},
+    {"id": "structure_high", "name": "Superstructure - upper floors", "duration": {"type": "pert", "min": 200, "mode": 220, "max": 300}, "predecessors": ["structure_low"]},
+    {"id": "facade_install", "name": "Facade installation", "duration": {"type": "pert", "min": 210, "mode": 240, "max": 330}, "predecessors": [{"activity": "structure_low", "lag": 20}]},
+    {"id": "mep_install", "name": "MEP installation", "duration": {"type": "pert", "min": 230, "mode": 260, "max": 340}, "predecessors": ["structure_low"]},
+    {"id": "fitout_works", "name": "Interior fit-out works", "duration": {"type": "triangular", "min": 170, "mode": 200, "max": 280}, "predecessors": ["structure_high", "facade_install", "mep_install"]},
+    {"id": "commissioning", "name": "Testing, commissioning and handover", "duration": {"type": "triangular", "min": 45, "mode": 60, "max": 100}, "predecessors": ["fitout_works"]}
+  ],
+  "risk_events": [
+    {
+      "id": "ground",
+      "name": "Unforeseen ground conditions",
+      "probability": 0.25,
+      "cost_impact": {"type": "triangular", "min": 2, "mode": 5, "max": 12},
+      "delay_impact": {"type": "triangular", "min": 15, "mode": 30, "max": 75},
+      "activity": "foundation"
+    },
+    {
+      "id": "approval_delay",
+      "name": "Regulatory approval delay",
+      "probability": 0.30,
+      "delay_impact": {"type": "triangular", "min": 20, "mode": 45, "max": 120},
+      "activity": "approvals"
+    },
+    {
+      "id": "steel_price",
+      "name": "Steel price shock",
+      "probability": 0.15,
+      "cost_impact": {"type": "triangular", "min": 4, "mode": 8, "max": 18}
+    },
+    {
+      "id": "contractor_default",
+      "name": "Main contractor default",
+      "probability": 0.05,
+      "cost_impact": {"type": "triangular", "min": 8, "mode": 15, "max": 30},
+      "delay_impact": {"type": "triangular", "min": 60, "mode": 90, "max": 180},
+      "activity": "structure_high"
+    }
+  ]
+}
