@@ -33,6 +33,10 @@ This tool implements methods discussed in the author's article *"Quantitative
 Risk Assessment of Mega Real Estate Projects: A Monte Carlo Simulation
 Approach"* (Journal of Sustainable Development and Policy, 2022).
 
+Related work by the author: *"An AI-Enhanced Probabilistic Risk Screening Tool
+for Industrial Megasites and Large-Scale Real Estate Developments"* (American
+Journal of Data Science and Analytics, 2026).
+
 ## Install
 
 Requires Python 3.10 or newer.
